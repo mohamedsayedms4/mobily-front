@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>موقع الموبايلات العربي</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            direction: rtl;
+            text-align: right;
+            padding-top: 80px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab8 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navbar Styles (لم يتم تغييرها) */
+        .navbar {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab8 100%);
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.3);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            width: 150px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 3px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: scale(1.1);
+        }
+
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem !important;
+            margin: 0 0.25rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(109, 213, 181, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(109, 213, 181, 0.2);
+        }
+
+        .search-box {
+            position: relative;
+            margin-right: 1rem;
+        }
+
+        .search-input {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            color: white;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(109, 213, 181, 0.2);
+            border-color: rgba(109, 213, 181, 0.6);
+            width: 300px;
+        }
+
+        .search-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* Details Page Styles */
+        .container-details {
+            padding: 2rem 0;
+            min-height: 100vh;
+        }
+
+        .details-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(30, 58, 95, 0.2);
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #6dd5b5;
+        }
+
+        .header h2 {
+            color: #1e3a5f;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .images {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .images img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(30, 58, 95, 0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .images img:hover {
+            transform: scale(1.05);
+        }
+
+        .spec-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.1);
+        }
+
+        .spec-section h3 {
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spec-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .spec-section li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(109, 213, 181, 0.2);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #2d5a87;
+            min-width: 150px;
+        }
+
+        .spec-value {
+            color: #1e3a5f;
+            font-weight: 500;
+        }
+
+        .description {
+            line-height: 1.8;
+            color: #333;
+            padding: 1rem;
+            background: rgba(109, 213, 181, 0.1);
+            border-radius: 10px;
+        }
+
+        .camera-section {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .camera-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.1);
+        }
+
+        .camera-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .price-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.1);
+            text-align: center;
+        }
+
+        .price-card h4 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-card p:first-of-type {
+            color: #6dd5b5;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .buy-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #6dd5b5 0%, #4ade80 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(109, 213, 181, 0.3);
+        }
+
+        .buy-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(109, 213, 181, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.5rem;
+            color: #6dd5b5;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(30, 58, 95, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .details-card {
+                padding: 1rem;
+            }
+
+            .images {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .camera-section {
+                flex-direction: column;
+            }
+
+            .spec-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fixed Navbar (لم يتم تغييرها) -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo"><img src="../remo.png"></div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">🏠 الرئيسية</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">📰 أخبار الموبايلات</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            📱 مواصفات الموبايلات
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><h6 class="dropdown-header">📋 الماركات</h6></li>
+                            <li><a class="dropdown-item" href="#">🍎 آيفون (iPhone)</a></li>
+                            <li><a class="dropdown-item" href="#">🤖 سامسونج (Samsung)</a></li>
+                            <li><a class="dropdown-item" href="#">🟢 شاومي (Xiaomi)</a></li>
+                            <li><a class="dropdown-item" href="#">🔵 هواوي (Huawei)</a></li>
+                            <li><a class="dropdown-item" href="#">⚫ ون بلس (OnePlus)</a></li>
+                            <li><a class="dropdown-item" href="#">🟡 ريلمي (Realme)</a></li>
+                            <li><a class="dropdown-item" href="#">🟣 أوبو (Oppo)</a></li>
+                            <li><a class="dropdown-item" href="#">🔴 فيفو (Vivo)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header">🔧 الخدمات</h6></li>
+                            <li><a class="dropdown-item" href="#">🆕 أحدث الموبايلات</a></li>
+                            <li><a class="dropdown-item" href="#">⚖️ قارن بين هاتفين</a></li>
+                            <li><a class="dropdown-item" href="#">⭐ مراجعات الموبايلات</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            💰 أسعار الموبايلات
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">💵 أقل من 3000 جنيه</a></li>
+                            <li><a class="dropdown-item" href="#">💴 من 3000 - 8000 جنيه</a></li>
+                            <li><a class="dropdown-item" href="#">💶 من 8000 - 15000 جنيه</a></li>
+                            <li><a class="dropdown-item" href="#">💷 من 15000 - 30000 جنيه</a></li>
+                            <li><a class="dropdown-item" href="#">💸 أكثر من 3000 جنيه</a></li>
+                            <li><a class="dropdown-item" href="#">📊 مقارنة الأسعار</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- Search Box -->
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="ابحث عن موبايل...">
+                    <button class="search-btn">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <div class="content">
+        <div class="container">
+            <!-- <a href="index.html" class="back-btn">← العودة إلى الصفحة الرئيسية</a> -->
+<h1 style="padding-top: 30px; text-align: center; color: white; margin-bottom: -20px;">
+  تفاصيل الموبايل
+</h1>
+        </div>
+    </div>
+
+    <!-- تفاصيل الموبايل -->
+    <div class="container-details">
+        <div class="container">
+            <div id="details">
+                <div class="loading">جاري تحميل تفاصيل الموبايل...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const lang = params.get("lang") || "ar";
+
+        var myHttp = new XMLHttpRequest();
+        myHttp.open('GET', `http://localhost:8080/api/v1/mobiles/${id}?lang=${lang}`, true);
+        myHttp.send();
+
+        myHttp.addEventListener('readystatechange', function () {
+            if (myHttp.readyState === 4) {
+                if (myHttp.status === 200) {
+                    var mobile = JSON.parse(myHttp.response);
+                    displayDetails(mobile);
+                            console.log(mobile.name)
+
+                } else {
+                    document.getElementById('details').innerHTML = `
+                        <div class="details-card">
+                            <div class="header">
+                                <h2>خطأ في تحميل البيانات</h2>
+                            </div>
+                            <div class="spec-section">
+                                <p>لم نتمكن من تحميل تفاصيل هذا الموبايل. يرجى المحاولة مرة أخرى لاحقًا.</p>
+                                <p>رمز الخطأ: ${myHttp.status}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        });
+
+        function displayDetails(mobile) {
+            let html = `
+                <div class="details-card">
+                    <div class="header">
+                        <h2>${mobile.brand} - ${mobile.name}</h2>
+                        
+                    </div>
+
+                    <div class="images">
+                        ${mobile.images.map(img => `<img src="${img}" alt="${mobile.name} image">`).join("")}
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>📖 الوصف</h3>
+                        <div class="description">
+                            <p><strong>مراجعة قصيرة:</strong> ${mobile.shortReview}</p>
+                            <p><strong>المواصفات التفصيلية:</strong> ${mobile.detailedSpecs}</p>
+                        </div>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>⚡ المعالج</h3>
+                        <ul>
+                            <li><span class="spec-label">الاسم:</span> <span class="spec-value">${mobile.processor.name}</span></li>
+                            <li><span class="spec-label">المصنّع:</span> <span class="spec-value">${mobile.processor.manufacturer}</span></li>
+                            <li><span class="spec-label">النواة:</span> <span class="spec-value">${mobile.processor.cores} - ${mobile.processor.clockSpeed}GHz</span></li>
+                            <li><span class="spec-label">المعمارية:</span> <span class="spec-value">${mobile.processor.architecture}</span></li>
+                            <li><span class="spec-label">GPU:</span> <span class="spec-value">${mobile.processor.gpu}</span></li>
+                            <li><span class="spec-label">التقييم:</span> <span class="spec-value">${mobile.processor.rating}/10</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>🖥️ الشاشة</h3>
+                        <ul>
+                            <li><span class="spec-label">المقاس:</span> <span class="spec-value">${mobile.screen.size}"</span></li>
+                            <li><span class="spec-label">الدقة:</span> <span class="spec-value">${mobile.screen.resolution}</span></li>
+                            <li><span class="spec-label">النوع:</span> <span class="spec-value">${mobile.screen.type}</span></li>
+                            <li><span class="spec-label">التحديث:</span> <span class="spec-value">${mobile.screen.refreshRate}Hz</span></li>
+                            <li><span class="spec-label">الحماية:</span> <span class="spec-value">${mobile.screen.protection}</span></li>
+                            <li><span class="spec-label">التقييم:</span> <span class="spec-value">${mobile.screen.rating}/10</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>🔋 البطارية</h3>
+                        <ul>
+                            <li><span class="spec-label">السعة:</span> <span class="spec-value">${mobile.battery.capacity} mAh</span></li>
+                            <li><span class="spec-label">النوع:</span> <span class="spec-value">${mobile.battery.type}</span></li>
+                            <li><span class="spec-label">شحن سريع:</span> <span class="spec-value">${mobile.battery.fastCharging ? "✅ نعم" : "❌ لا"}</span></li>
+                            <li><span class="spec-label">شحن لاسلكي:</span> <span class="spec-value">${mobile.battery.wirelessCharging ? "✅ نعم" : "❌ لا"}</span></li>
+                            <li><span class="spec-label">المصنّع:</span> <span class="spec-value">${mobile.battery.manufacturer}</span></li>
+                            <li><span class="spec-label">التقييم:</span> <span class="spec-value">${mobile.battery.rating}/10</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>📱 نظام التشغيل</h3>
+                        <ul>
+                            <li><span class="spec-label">الاسم:</span> <span class="spec-value">${mobile.os.name}</span></li>
+                            <li><span class="spec-label">الإصدار:</span> <span class="spec-value">${mobile.os.version}</span></li>
+                            <li><span class="spec-label">النوع:</span> <span class="spec-value">${mobile.os.type}</span></li>
+                            <li><span class="spec-label">المصنّع:</span> <span class="spec-value">${mobile.os.manufacturer}</span></li>
+                            <li><span class="spec-label">التقييم:</span> <span class="spec-value">${mobile.os.rating}/10</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>📸 الكاميرات</h3>
+                        <div class="camera-section">
+                            <div class="camera-card">
+                                <h4>📷 الكاميرا الخلفية</h4>
+                                <p><strong>${mobile.rearCamera.megapixels} ميجابكسل</strong></p>
+                                <p>الفتحة: f/${mobile.rearCamera.aperture}</p>
+                                <p>المزايا: ${mobile.rearCamera.features.join(", ")}</p>
+                            </div>
+                            <div class="camera-card">
+                                <h4>🤳 الكاميرا الأمامية</h4>
+                                <p><strong>${mobile.frontCamera.megapixels} ميجابكسل</strong></p>
+                                <p>الفتحة: f/${mobile.frontCamera.aperture}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>💽 الذاكرة</h3>
+                        <ul>
+                            <li><span class="spec-label">RAM:</span> <span class="spec-value">${mobile.rams.map(r => `${r.size}GB ${r.type}`).join(", ")}</span></li>
+                            <li><span class="spec-label">التخزين:</span> <span class="spec-value">${mobile.storageCapacity.join(", ")}</span></li>
+                            <li><span class="spec-label">مواد التصنيع:</span> <span class="spec-value">${mobile.manufacturingMaterial.join(", ")}</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>💵 الأسعار</h3>
+                        <div class="price-grid">
+                            ${mobile.prices.map(p => `
+                                <div class="price-card">
+                                    <h4>${p.country}</h4>
+                                    <p><strong>${p.amount} ${p.currency}</strong></p>
+                                    <p>${p.version}</p>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="spec-section">
+                        <h3>🛒 روابط الشراء</h3>
+                        <div class="links-grid">
+                            ${mobile.linksForBuy.map(link => `
+                                <a href="${link}" target="_blank" class="buy-link">
+                                    <i class="fa fa-shopping-cart"></i> شراء من هنا
+                                </a>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('details').innerHTML = html;
+        }
+
+        // Search functionality
+        document.querySelector('.search-input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value;
+                if (searchTerm.trim()) {
+                    window.location.href = `search.html?q=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+        });
+
+        document.querySelector('.search-btn')?.addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-input')?.value;
+            if (searchTerm.trim()) {
+                window.location.href = `search.html?q=${encodeURIComponent(searchTerm)}`;
+            }
+        });
+    </script>
+</body>
+</html>
