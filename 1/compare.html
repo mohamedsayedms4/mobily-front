@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/header.css">
+        <link rel="stylesheet" href="styles/compare.css">
+
+    <!-- <link rel="stylesheet" href="styles/samsung.css"> -->
+    
+       <!-- <link rel="stylesheet" href="/1/styles/index.css"> -->
+
+</head>
+<body>
+                <div id="header-container"></div>
+    <div class="mediator"></div>
+    <div class="container">
+
+        
+        <section class="search-section">
+            <h2 class="search-title"><i class="fas fa-search"></i> ابحث عن هاتفين للمقارنة</h2>
+            <form class="search-form" id="compareForm">
+                <div class="phone-search">
+                    <label for="phone1">ابحث عن الهاتف الأول</label>
+                    <div class="search-input-container">
+                        <input type="text" id="phone1" class="search-input" placeholder="اكتب اسم الهاتف..." autocomplete="off">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="search-results" id="results1"></div>
+                    <div class="selected-phone" id="selected1" style="display: none;">
+                        <img id="selectedImg1" src="" alt="">
+                        <div class="selected-phone-info">
+                            <div class="selected-phone-name" id="selectedName1"></div>
+                            <div class="selected-phone-brand" id="selectedBrand1"></div>
+                        </div>
+                        <div class="remove-selection" data-target="1">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="phone-search">
+                    <label for="phone2">ابحث عن الهاتف الثاني</label>
+                    <div class="search-input-container">
+                        <input type="text" id="phone2" class="search-input" placeholder="اكتب اسم الهاتف..." autocomplete="off">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="search-results" id="results2"></div>
+                    <div class="selected-phone" id="selected2" style="display: none;">
+                        <img id="selectedImg2" src="" alt="">
+                        <div class="selected-phone-info">
+                            <div class="selected-phone-name" id="selectedName2"></div>
+                            <div class="selected-phone-brand" id="selectedBrand2"></div>
+                        </div>
+                        <div class="remove-selection" data-target="2">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="compare-btn" id="compareBtn" disabled>
+                    <i class="fas fa-balance-scale"></i> قارن الآن
+                </button>
+            </form>
+        </section>
+        
+        <div class="loading" id="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>جاري تحميل بيانات المقارنة...</p>
+        </div>
+        
+        <section class="comparison-result" id="comparisonResult">
+            <div class="phones-container" id="phonesContainer">
+                <!-- سيتم ملء هذه المنطقة بالبيانات من API -->
+            </div>
+            
+            <div class="comparison-table">
+                <div class="table-header">
+                    <i class="fas fa-table"></i> مقارنة تفصيلية
+                </div>
+                <div class="table-content" id="comparisonTable">
+                    <!-- سيتم ملء هذه المنطقة بالجدول المقارن -->
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; 2023 - نظام مقارنة الهواتف المحمولة</p>
+        </footer>
+    </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/load-components.js"></script>
+    <script src="js/compare.js"></script>
+
+    <script>
+   
+    </script>
+</body>
+</html>

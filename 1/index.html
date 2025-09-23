@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسعار و مواصفات هواتف سامسونج</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/header.css">
+    <!-- <link rel="stylesheet" href="styles/samsung.css"> -->
+    
+       <link rel="stylesheet" href="/1/styles/index.css">
+
+</head>
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- News Section -->
+    <div class="news-container">
+        <div class="news-grid" id="newsGrid">
+            <!-- سيتم ملء الأخبار هنا ديناميكيًا -->
+        </div>
+    </div>
+
+    <main class="main-content">
+       <div class="sidebar">
+    <h3>أحدث الموبايلات</h3>
+    <div id="sidebarPhones">
+        <!-- سيتم ملء الهواتف هنا ديناميكيًا -->
+    </div>
+      <div class="news-section" id="newsSection">
+    <h3>أحدث المقالات</h3>
+    <!-- سيتم ملء المقالات هنا ديناميكيًا -->
+</div>
+</div>
+
+        <section class="products-section">
+            <div class="products-grid" id="productsGrid"></div>
+
+            <div class="pagination">
+                <button>« التالي</button>
+                <button class="active">12</button>
+                <button>11</button>
+                <button>10</button>
+                <button>...</button>
+                <button>4</button>
+                <button>3</button>
+                <button>2</button>
+                <button>1</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/load-components.js"></script>
+        <script src="js/load-right-page.js"></script>
+
+    
+    <script>
+        async function loadMobiles() {
+            try {
+                const response = await fetch("http://localhost:8080/api/v1/mobiles");
+                const mobiles = await response.json();
+
+                const grid = document.getElementById("productsGrid");
+                grid.innerHTML = "";
+
+                mobiles.forEach(mobile => {
+                    const card = document.createElement("div");
+                    card.className = "product-card";
+                    card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${mobile.image}" alt="${mobile.name}">
+                        </div>
+                        <div class="product-category">سعر و مواصفات</div>
+                        <div class="product-name">${mobile.brand} ${mobile.name}</div>
+                    `;
+
+                    card.addEventListener("click", () => {
+                        window.location.href = `details.html?id=${mobile.id}&lang=ar`;
+                    });
+
+                    grid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Error fetching mobiles:", error);
+            }
+        }
+
+      
+        async function loadArticles() {
+    try {
+        const response = await fetch('http://localhost:8080/api/v1/articles');
+        const data = await response.json();
+
+        const articles = data.content;
+        const newsGrid = document.getElementById('newsGrid');
+        newsGrid.innerHTML = '';
+
+        articles.forEach((article, index) => {
+            const isLarge = index === 0;
+            const card = document.createElement('article');
+            card.className = isLarge ? 'news-card large' : 'news-card';
+            
+            // تعيين الصورة كخلفية
+            card.style.backgroundImage = `url('${article.bannerUrl}')`;
+
+            card.innerHTML = `
+                <div class="news-label">أخبار الموبايلات</div>
+                <div class="news-content">
+                    <h3 class="news-title">${article.title}</h3>
+                    <div class="news-meta">
+                        <span>${timeSince(new Date(article.createdAt))}</span>
+                        <span>•</span>
+                        <span>تقنية</span>
+                    </div>
+                </div>
+            `;
+
+            // إضافة حدث النقر
+            card.addEventListener('click', () => {
+                // فتح صفحة news.html مع ID المقال كـ query parameter
+                window.location.href = `news.html?id=${article.id}`;
+            });
+            
+            newsGrid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error('خطأ في جلب المقالات:', error);
+    }
+}
+
+function timeSince(date) {
+    const seconds = Math.floor((new Date() - date) / 1000);
+    const hours = Math.floor(seconds / 3600);
+    if (hours < 1) return 'منذ دقائق';
+    return `منذ ${hours} ساعة${hours > 1 ? '' : ''}`;
+}
+
+// تحميل البيانات عند فتح الصفحة
+loadMobiles();
+loadArticles();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة الهواتف المحمولة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+           <link rel="stylesheet" href="/1//styles/index.css">
+
+    
+</head>
+<body>
+    <!-- Header Container -->
+        <div id="header-container"></div>
+
+
+    <div class="container">
+        <section class="search-section">
+            <h2 class="search-title"><i class="fas fa-search"></i> ابحث عن هاتفين للمقارنة</h2>
+            <form class="search-form" id="compareForm">
+                <div class="phone-search">
+                    <label for="phone1">ابحث عن الهاتف الأول</label>
+                    <div class="search-input-container">
+                        <input type="text" id="phone1" class="search-input" placeholder="اكتب اسم الهاتف..." autocomplete="off">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="search-results" id="results1"></div>
+                    <div class="selected-phone" id="selected1" style="display: none;">
+                        <img id="selectedImg1" src="" alt="">
+                        <div class="selected-phone-info">
+                            <div class="selected-phone-name" id="selectedName1"></div>
+                            <div class="selected-phone-brand" id="selectedBrand1"></div>
+                        </div>
+                        <div class="remove-selection" data-target="1">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="phone-search">
+                    <label for="phone2">ابحث عن الهاتف الثاني</label>
+                    <div class="search-input-container">
+                        <input type="text" id="phone2" class="search-input" placeholder="اكتب اسم الهاتف..." autocomplete="off">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="search-results" id="results2"></div>
+                    <div class="selected-phone" id="selected2" style="display: none;">
+                        <img id="selectedImg2" src="" alt="">
+                        <div class="selected-phone-info">
+                            <div class="selected-phone-name" id="selectedName2"></div>
+                            <div class="selected-phone-brand" id="selectedBrand2"></div>
+                        </div>
+                        <div class="remove-selection" data-target="2">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="compare-btn" id="compareBtn" disabled>
+                    <i class="fas fa-balance-scale"></i> قارن الآن
+                </button>
+            </form>
+        </section>
+        
+        <div class="loading" id="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>جاري تحميل بيانات المقارنة...</p>
+        </div>
+        
+        <section class="comparison-result" id="comparisonResult">
+            <div class="phones-container" id="phonesContainer">
+                <!-- سيتم ملء هذه المنطقة بالبيانات من API -->
+            </div>
+            
+            <div class="comparison-table">
+                <div class="table-header">
+                    <i class="fas fa-table"></i> مقارنة تفصيلية
+                </div>
+                <div class="table-content" id="comparisonTable">
+                    <!-- سيتم ملء هذه المنطقة بالجدول المقارن -->
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; 2023 - نظام مقارنة الهواتف المحمولة</p>
+        </footer>
+    </div>
+    
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+        <script src="js/load-components.js"></script>
+    
+    <script>
+        // دالة لتحميل الهيدر
+        function loadHeader() {
+            // الهيدر موجود بالفعل في الصفحة، لذلك لا نحتاج لتحميله
+            // فقط نضيف padding-top للجسم لتعويض الهيدر الثابت
+            document.body.style.paddingTop = '80px';
+            
+            // إضافة event listener للبحث في الهيدر
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            if (searchInput && searchBtn) {
+                searchBtn.addEventListener('click', function() {
+                    const searchTerm = searchInput.value.trim();
+                    if (searchTerm) {
+                        // تنفيذ البحث
+                        console.log('بحث عن:', searchTerm);
+                        // يمكنك إضافة منطق البحث هنا
+                    }
+                });
+                
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const searchTerm = searchInput.value.trim();
+                        if (searchTerm) {
+                            // تنفيذ البحث
+                            console.log('بحث عن:', searchTerm);
+                            // يمكنك إضافة منطق البحث هنا
+                        }
+                    }
+                });
+            }
+        }
+        
+        // تحميل الهيدر عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', loadHeader);
+        
+        // دالة لمحاكاة البحث في نموذج المقارنة
+        function setupComparisonSearch() {
+            const searchInputs = document.querySelectorAll('.search-input');
+            const searchResults = document.querySelectorAll('.search-results');
+            
+            searchInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    const searchTerm = this.value.trim();
+                    const resultsContainer = searchResults[index];
+                    
+                    if (searchTerm.length > 2) {
+                        // محاكاة نتائج البحث
+                        resultsContainer.innerHTML = `
+                            <div class="search-result-item">
+                                <img src="https://via.placeholder.com/40x40/6a11cb/ffffff?text=P" alt="هاتف">
+                                <div class="search-result-info">
+                                    <div class="search-result-name">${searchTerm} Pro</div>
+                                    <div class="search-result-brand">شركة ${searchTerm}</div>
+                                </div>
+                            </div>
+                            <div class="search-result-item">
+                                <img src="https://via.placeholder.com/40x40/2575fc/ffffff?text=P" alt="هاتف">
+                                <div class="search-result-info">
+                                    <div class="search-result-name">${searchTerm} Lite</div>
+                                    <div class="search-result-brand">شركة ${searchTerm}</div>
+                                </div>
+                            </div>
+                        `;
+                        resultsContainer.style.display = 'block';
+                    } else {
+                        resultsContainer.style.display = 'none';
+                    }
+                });
+                
+                // إخفاء نتائج البحث عند النقر خارجها
+                document.addEventListener('click', function(e) {
+                    if (!input.contains(e.target) && !resultsContainer.contains(e.target)) {
+                        resultsContainer.style.display = 'none';
+                    }
+                });
+            });
+            
+            // إضافة event listener لزر المقارنة
+            const compareBtn = document.getElementById('compareBtn');
+            const compareForm = document.getElementById('compareForm');
+            
+            compareForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const loading = document.getElementById('loading');
+                const comparisonResult = document.getElementById('comparisonResult');
+                
+                loading.style.display = 'block';
+                comparisonResult.style.display = 'none';
+                
+                // محاكاة تحميل البيانات
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    comparisonResult.style.display = 'block';
+                    
+                    // محاكاة نتائج المقارنة
+                    document.getElementById('phonesContainer').innerHTML = `
+                        <div class="phone-card">
+                            <div class="phone-header">
+                                <div class="phone-basic-info">
+                                    <img src="https://via.placeholder.com/80x80/6a11cb/ffffff?text=P1" alt="هاتف 1" class="phone-image">
+                                    <div>
+                                        <div class="phone-name">هاتف 1 Pro</div>
+                                        <div class="phone-brand">شركة 1</div>
+                                    </div>
+                                </div>
+                                <div class="phone-rating">
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="phone-details">
+                                <div class="specs-section">
+                                    <div class="specs-title"><i class="fas fa-microchip"></i> المواصفات الأساسية</div>
+                                    <div class="specs-grid">
+                                        <div class="spec-item">
+                                            <div class="spec-label">الشاشة</div>
+                                            <div class="spec-value">6.1 بوصة</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">الكاميرا</div>
+                                            <div class="spec-value">48 ميجابكسل</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">المعالج</div>
+                                            <div class="spec-value">Snapdragon 888</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">الذاكرة</div>
+                                            <div class="spec-value">8 جيجابايت</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="price-section">
+                                    <div class="price-title"><i class="fas fa-tag"></i> السعر</div>
+                                    <div class="price-amount">5,000 ج.م</div>
+                                    <div class="price-country">مصر</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone-card">
+                            <div class="phone-header">
+                                <div class="phone-basic-info">
+                                    <img src="https://via.placeholder.com/80x80/2575fc/ffffff?text=P2" alt="هاتف 2" class="phone-image">
+                                    <div>
+                                        <div class="phone-name">هاتف 2 Lite</div>
+                                        <div class="phone-brand">شركة 2</div>
+                                    </div>
+                                </div>
+                                <div class="phone-rating">
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star filled"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="phone-details">
+                                <div class="specs-section">
+                                    <div class="specs-title"><i class="fas fa-microchip"></i> المواصفات الأساسية</div>
+                                    <div class="specs-grid">
+                                        <div class="spec-item">
+                                            <div class="spec-label">الشاشة</div>
+                                            <div class="spec-value">6.7 بوصة</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">الكاميرا</div>
+                                            <div class="spec-value">64 ميجابكسل</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">المعالج</div>
+                                            <div class="spec-value">Snapdragon 765</div>
+                                        </div>
+                                        <div class="spec-item">
+                                            <div class="spec-label">الذاكرة</div>
+                                            <div class="spec-value">6 جيجابايت</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="price-section">
+                                    <div class="price-title"><i class="fas fa-tag"></i> السعر</div>
+                                    <div class="price-amount">3,500 ج.م</div>
+                                    <div class="price-country">مصر</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // محاكاة جدول المقارنة
+                    document.getElementById('comparisonTable').innerHTML = `
+                        <div class="table-row">
+                            <div class="table-category">السعر</div>
+                            <div>5,000 ج.م</div>
+                            <div class="winner">3,500 ج.م</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-category">حجم الشاشة</div>
+                            <div>6.1 بوصة</div>
+                            <div class="winner">6.7 بوصة</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-category">دقة الكاميرا</div>
+                            <div>48 ميجابكسل</div>
+                            <div class="winner">64 ميجابكسل</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-category">قوة المعالج</div>
+                            <div class="winner">Snapdragon 888</div>
+                            <div>Snapdragon 765</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-category">الذاكرة</div>
+                            <div class="winner">8 جيجابايت</div>
+                            <div>6 جيجابايت</div>
+                        </div>
+                    `;
+                }, 2000);
+            });
+        }
+        
+        // تهيئة البحث والمقارنة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', setupComparisonSearch);
+    </script>
+</body>
+</html>

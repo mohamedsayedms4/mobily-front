@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع مواصفات الموبايلات</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/1/styles/header.css">
+</head>
+<body>
+    <!-- Header Container -->
+    <div id="header-container">
+        <!-- ملف header.html -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="logo"><img src="/1/images/remo.png" alt="الشعار" onerror="this.src='https://via.placeholder.com/150x50/1e3a5f/ffffff?text=LOGO'"></div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a href="all-news.html" class="nav-link">📰 أخبار الموبايلات</a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                📱 مواصفات الموبايلات
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><h6 class="dropdown-header">📋 الماركات</h6></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=APPLE"><img src="/1/images/apple-logo.png" alt="Apple" class="brand-icon"> آيفون (iPhone)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=SAMSUNG"><img src="/1/images/Samsung_logo.png" alt="Apple" class="brand-icon-sam"> آيفون (iPhone)</a></li>
+
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=XIAOMI"><img src="/1/images/Xiaomi_logo_(2021-).svg.png" alt="Apple" class="brand-icon"> شاومي (Xiaomi)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=HUAWEI"><img src="/1/images/huawei-brand-logo-phone-symbol-red-design-china-mobile-illustration-free-vector-removebg-preview.png" alt="Apple" class="brand-icon"> هواوي (Huawei)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=ONEPLUS"><img src="/1/images/oneplus-logo-png-transparent-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ون بلس (OnePlus)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=REALME"><img src="/1/images/Realme-realme-_logo_box-RGB-01.png" alt="Apple" class="brand-icon-sam"> ريلمي (Realme)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=OPPO"><img src="/1/images/download (2).png" alt="Apple" class="brand-icon-sam"> أوبو (Oppo)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=VIVO"><img src="/1/images/Vivo_(technology_company)-Logo.wine.png" alt="Apple" class="brand-icon-sam"> فيفو (Vivo)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOKIA"><img src="/1/images/Nokia_Networks-Logo.wine.png" alt="Apple" class="brand-icon-sam"> نوكيــا (NOKIA)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOTHING"><img src="/1/images/Nothing_Logo-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ناثينج (Nothing)</a></li>
+
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">🔧 الخدمات</h6></li>
+                                <li><a class="dropdown-item" href="latest.html">🆕 أحدث الموبايلات</a></li>
+                                <li><a class="dropdown-item" href="compare.html">⚖️ قارن بين هاتفين</a></li>
+                                <li><a class="dropdown-item" href="reviews.html">⭐ مراجعات الموبايلات</a></li>
+                            </ul>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                💰 أسعار الموبايلات
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="prices.html?range=0-3000">💵 أقل من 3000 جنيه</a></li>
+                                <li><a class="dropdown-item" href="prices.html?range=3000-8000">💴 من 3000 - 8000 جنيه</a></li>
+                                <li><a class="dropdown-item" href="prices.html?range=8000-15000">💶 من 8000 - 15000 جنيه</a></li>
+                                <li><a class="dropdown-item" href="prices.html?range=15000-30000">💷 من 15000 - 30000 جنيه</a></li>
+                                <li><a class="dropdown-item" href="prices.html?range=30000+">💸 أكثر من 30000 جنيه</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="ابحث عن موبايل...">
+                        <button class="search-btn">
+                            <i class="fa fa-search"></i>
+                        </button>
+                        <!-- القائمة المنسدلة للبحث ستُضاف هنا بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+   
+    <!-- Bootstrap JavaScript -->
+     <script src="/1/js/load-components.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    
+</body>
+</html>
