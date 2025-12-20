@@ -1,7 +1,7 @@
 var myHttp = new XMLHttpRequest();
 var allItems = [];
 
-myHttp.open('GET', 'http://localhost:8080/api/v1/mobiles', true);
+myHttp.open('GET', 'https://api.mobily.cloud/api/v1/mobiles', true);
 myHttp.send();
 
 myHttp.addEventListener('readystatechange', function () {
@@ -24,7 +24,7 @@ function displayProducts() {
                     ${phone.name}
                     <div class="product-badge">✨</div>
                 </div>
-                <div class="product-category">سعر و مواصفات</div>
+                <div class="product-category">سعر و ماركة الموبايل</div>
                 <div class="product-name">${phone.brand} ${phone.name}</div>
             </div>
         `;
@@ -41,7 +41,7 @@ function displaySidebar() {
             <div class="sidebar-phone" onclick="goToDetails(${phone.id}, 'ar')">
                 <div class="sidebar-phone-img galaxy-s">${phone.name}</div>
                 <div class="sidebar-phone-info">
-                    <div class="sidebar-phone-name">سعر و مواصفات</div>
+                    <div class="sidebar-phone-name">سعر و ماركة الموبايل</div>
                     <div class="sidebar-phone-desc">${phone.brand} ${phone.name}</div>
                 </div>
             </div>

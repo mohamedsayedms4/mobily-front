@@ -1,7 +1,7 @@
 var myHttp = new XMLHttpRequest();
 var allItems = [];
 
-myHttp.open('GET', 'http://localhost:8080/api/v1/mobiles', true);
+myHttp.open('GET', 'https://api.mobily.cloud/api/v1/mobiles', true);
 myHttp.send();
 
 myHttp.addEventListener('readystatechange', function () {

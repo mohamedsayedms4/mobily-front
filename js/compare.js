@@ -53,7 +53,7 @@ function searchPhones(query, resultsContainerId) {
     }
     
     // استدعاء API البحث الحقيقي
-    fetch(`http://localhost:8080/api/v1/mobiles/search?keyword=${encodeURIComponent(query)}`)
+    fetch(`https://api.mobily.cloud/api/v1/mobiles/search?keyword=${encodeURIComponent(query)}`)
       .then(response => {
           if (!response.ok) {
               throw new Error('Network response was not ok');
@@ -170,7 +170,7 @@ function comparePhones(id1, id2) {
     document.getElementById('comparisonResult').style.display = 'none';
     
     // استدعاء API المقارنة الحقيقي
-    fetch(`http://localhost:8080/api/v1/mobiles/compare?id1=${id1}&id2=${id2}`)
+    fetch(`https://api.mobily.cloud/api/v1/mobiles/compare?id1=${id1}&id2=${id2}`)
       .then(response => {
           if (!response.ok) {
               throw new Error(`HTTP error! status: ${response.status}`);

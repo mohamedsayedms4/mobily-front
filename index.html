@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسعار و مواصفات الهواتف</title>
+
+    <!-- منع طلب favicon.ico الافتراضي لتفادي 404 في الكونسول -->
+    <link rel="icon" href="data:,">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles/index.css">
+        <link rel="stylesheet" href="styles/header.css">
+
+</head>
+
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- News Section -->
+    <div class="news-container">
+        <div class="news-grid" id="newsGrid">
+            <!-- سيتم ملء الأخبار هنا ديناميكيًا -->
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="sidebar">
+            <h3>أحدث الموبايلات</h3>
+            <div id="sidebarPhones">
+                <!-- سيتم ملء الهواتف هنا ديناميكيًا -->
+            </div>
+
+            <div class="news-section" id="newsSection">
+                <h3>أحدث المقالات</h3>
+                <!-- سيتم ملء المقالات هنا ديناميكيًا -->
+            </div>
+        </div>
+
+        <section class="products-section">
+            <!-- ✅ بدل السلايدر: على الموبايل هيبقوا Grid عادي تحت بعض -->
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/load-components.js"></script>
+    <script src="js/load-right-page.js"></script>
+
+    <script>
+        async function loadMobiles() {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            try {
+                const response = await fetch("https://api.mobily.cloud/api/v1/mobiles");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // ✅ الـ API بيرجع Object يحتوي على content (قائمة الموبايلات)
+                const mobiles = Array.isArray(data) ? data : (Array.isArray(data?.content) ? data.content : []);
+
+                if (!Array.isArray(mobiles) || mobiles.length === 0) {
+                    grid.innerHTML = `<div class="p-3">لا توجد بيانات لعرضها حالياً.</div>`;
+                    return;
+                }
+
+                // rating في الـ list يرجع Enum مثل FOUR_STARS
+                const ratingMap = {
+                    ONE_STAR: 1,
+                    TWO_STARS: 2,
+                    THREE_STARS: 3,
+                    FOUR_STARS: 4,
+                    FIVE_STARS: 5
+                };
+
+                mobiles.forEach(mobile => {
+                    const starsCount = ratingMap[mobile?.rating] ?? 0;
+                    const stars = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+
+                    const card = document.createElement("div");
+                    card.className = "product-card";
+                    card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${mobile?.mainImage || ""}" alt="${(mobile?.brand || "")} ${(mobile?.name || "")}"
+                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/400x400?text=No+Image';">
+                        </div>
+                        <div class="product-category">سعر و مواصفات</div>
+                        <div class="product-name">${mobile?.brand || ""} ${mobile?.name || ""}</div>
+                        <div class="product-rating" aria-label="التقييم">${stars}</div>
+                    `;
+
+                    card.addEventListener("click", () => {
+                        window.location.href = `details.html?id=${mobile.id}&lang=ar`;
+                    });
+
+                    grid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Error fetching mobiles:", error);
+                grid.innerHTML = `<div class="p-3">حدث خطأ أثناء تحميل الموبايلات. حاول مرة أخرى.</div>`;
+            }
+        }
+
+        async function loadArticles() {
+            try {
+                const response = await fetch("https://api.mobily.cloud/api/v1/articles");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const data = await response.json();
+                const articles = Array.isArray(data?.content) ? data.content : [];
+
+                const newsGrid = document.getElementById("newsGrid");
+                newsGrid.innerHTML = "";
+
+                articles.forEach((article, index) => {
+                    const isLarge = index === 0;
+                    const card = document.createElement("article");
+                    card.className = isLarge ? "news-card large" : "news-card";
+
+                    if (article?.bannerUrl) {
+                        card.style.backgroundImage = `url('${article.bannerUrl}')`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="news-label">أخبار الموبايلات</div>
+                        <div class="news-content">
+                            <h3 class="news-title">${article?.title || ""}</h3>
+                            <div class="news-meta">
+                                <span>${timeSince(new Date(article?.createdAt))}</span>
+                                <span>•</span>
+                                <span>تقنية</span>
+                            </div>
+                        </div>
+                    `;
+
+                    card.addEventListener("click", () => {
+                        window.location.href = `news.html?id=${article.id}`;
+                    });
+
+                    newsGrid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("خطأ في جلب المقالات:", error);
+            }
+        }
+
+        function timeSince(date) {
+            if (!(date instanceof Date) || isNaN(date.getTime())) return "منذ فترة";
+            const seconds = Math.floor((new Date() - date) / 1000);
+            const hours = Math.floor(seconds / 3600);
+            if (hours < 1) return "منذ دقائق";
+            return `منذ ${hours} ساعة`;
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        loadMobiles();
+        loadArticles();
+    </script>
+</body>
+</html>

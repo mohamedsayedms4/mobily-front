@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أحدث الموبايلات - موقع الموبايلات العربي</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <!-- Cairo Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/index.css">
+
+  <style>
+    body{
+      font-family:'Cairo', Arial, sans-serif;
+    }
+
+    /* ===== Title فوق أحدث الموبايلات ===== */
+    .latest-title{
+      font-weight: 900;
+      color: #1e3a5f;
+      font-size: 22px;
+      margin: 6px 0 14px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .latest-title i{
+      color:#2d5a87;
+      opacity:.95;
+    }
+
+    /* ===== Pagination style (Inline جنب بعض) ===== */
+    .pagination-wrap{
+      margin-top: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width: 100%;
+    }
+
+    .pager{
+      display:flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .page-num{
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 0;
+      background: #fff;
+      color: #1e3a5f;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 12px 25px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .page-num:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(0,0,0,.12);
+      background: #f7f9fc;
+    }
+
+    .page-num.is-active{
+      background: #1e3a5f;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(30,58,95,.26);
+      transform: none;
+    }
+
+    .page-ellipsis{
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      color:#6b7280;
+      background: transparent;
+      user-select:none;
+    }
+
+    .page-nav{
+      border: 0;
+      background: #fff;
+      color:#1e3a5f;
+      font-weight: 900;
+      padding: 14px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 25px rgba(0,0,0,.08);
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease, background .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 18px;
+    }
+
+    .page-nav:hover:not(:disabled){
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(0,0,0,.12);
+      background:#f7f9fc;
+    }
+
+    .page-nav:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      box-shadow:none;
+    }
+
+    /* موبايل: تحسين المسافات */
+    @media (max-width: 768px){
+      .latest-title{ font-size: 20px; }
+
+      .page-num, .page-ellipsis{
+        width: 52px;
+        height: 52px;
+        font-size: 17px;
+      }
+
+      .page-nav{
+        font-size: 16px;
+        padding: 12px 16px;
+      }
+
+      .pager{
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Container -->
+  <div id="header-container"></div>
+
+  <main class="main-content">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>أحدث الموبايلات</h3>
+      <div id="sidebarPhones"></div>
+
+      <div class="news-section" id="newsSection">
+        <h3>أحدث المقالات</h3>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <section class="products-section">
+
+      <!-- ✅ العنوان فوق أحدث الموبايلات -->
+      <div class="latest-title">
+        <i class="fa-solid fa-fire"></i>
+        <span>أحدث الموبايلات</span>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- ✅ Pagination Inline -->
+      <div class="pagination-wrap" id="paginationWrap">
+        <div class="pager" id="pager"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <script src="js/load-components.js"></script>
+  <script src="js/load-right-page.js"></script>
+
+  <script>
+    let currentPage = 0;
+    let totalPages = 1;
+    let pageSize = 5;
+
+    const PLACEHOLDER_IMG = makePlaceholderDataUri("صورة غير متوفرة");
+
+    function makePlaceholderDataUri(text){
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#eef2f7"/>
+              <stop offset="1" stop-color="#e5e7eb"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#g)"/>
+          <g fill="#1e3a5f" opacity="0.9" font-family="Cairo, Arial" text-anchor="middle">
+            <text x="50%" y="52%" font-size="28" font-weight="700">${escapeXml(text)}</text>
+          </g>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function escapeXml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#39;");
+    }
+
+    function getMobileImage(mobile){
+      return (
+        mobile?.mainImage ||
+        mobile?.image ||
+        (Array.isArray(mobile?.images) && mobile.images[0]) ||
+        (Array.isArray(mobile?.photo) && mobile.photo[0]) ||
+        PLACEHOLDER_IMG
+      );
+    }
+
+    async function loadMobiles(page = 0) {
+      try {
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = '<div class="loading">جاري تحميل البيانات...</div>';
+
+        const response = await fetch(`https://api.mobily.cloud/api/v1/mobiles/latest?page=${page}&size=${pageSize}`);
+        if (!response.ok) throw new Error("فشل تحميل البيانات");
+
+        const data = await response.json();
+
+        grid.innerHTML = "";
+
+        if (data.empty) {
+          grid.innerHTML = '<div class="error">لا توجد هواتف متاحة حالياً</div>';
+          renderPager(true);
+          return;
+        }
+
+        currentPage = data.number;
+        totalPages = data.totalPages;
+
+        data.content.forEach(mobile => {
+          const imgUrl = getMobileImage(mobile);
+
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML = `
+            <div class="product-image">
+              <img
+                src="${imgUrl}"
+                alt="${(mobile.brand || '') + ' ' + (mobile.name || '')}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${PLACEHOLDER_IMG}'"
+              >
+            </div>
+            <div class="product-category">سعر و مواصفات</div>
+            <div class="product-name">${mobile.brand || ''} ${mobile.name || ''}</div>
+          `;
+
+          card.addEventListener("click", () => {
+            window.location.href = `details.html?id=${mobile.id}&lang=ar`;
+          });
+
+          grid.appendChild(card);
+        });
+
+        renderPager(false);
+
+      } catch (error) {
+        console.error("Error fetching mobiles:", error);
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = '<div class="error">حدث خطأ أثناء تحميل البيانات</div>';
+        renderPager(true);
+      }
+    }
+
+    function renderPager(isError){
+      const wrap = document.getElementById("paginationWrap");
+      const pager = document.getElementById("pager");
+      if (!wrap || !pager) return;
+
+      pager.innerHTML = "";
+
+      if (isError || totalPages <= 1){
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "flex";
+
+      // السابق
+      const prev = document.createElement("button");
+      prev.className = "page-nav";
+      prev.type = "button";
+      prev.disabled = currentPage === 0;
+      prev.innerHTML = `
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>السابق</span>
+      `;
+      prev.addEventListener("click", () => {
+        if (currentPage > 0) loadMobiles(currentPage - 1);
+      });
+      pager.appendChild(prev);
+
+      // الأرقام
+      const maxVisiblePages = 5;
+      let start = Math.max(0, currentPage - 2);
+      let end = Math.min(totalPages - 1, start + (maxVisiblePages - 1));
+      start = Math.max(0, end - (maxVisiblePages - 1));
+
+      if (start > 0){
+        pager.appendChild(pageNumberBtn(0));
+        if (start > 1) pager.appendChild(ellipsisNode());
+      }
+
+      for (let i = start; i <= end; i++){
+        pager.appendChild(pageNumberBtn(i));
+      }
+
+      if (end < totalPages - 1){
+        if (end < totalPages - 2) pager.appendChild(ellipsisNode());
+        pager.appendChild(pageNumberBtn(totalPages - 1));
+      }
+
+      // التالي
+      const next = document.createElement("button");
+      next.className = "page-nav";
+      next.type = "button";
+      next.disabled = currentPage >= totalPages - 1;
+      next.innerHTML = `
+        <span>التالي</span>
+        <i class="fa-solid fa-chevron-left"></i>
+      `;
+      next.addEventListener("click", () => {
+        if (currentPage < totalPages - 1) loadMobiles(currentPage + 1);
+      });
+      pager.appendChild(next);
+    }
+
+    function pageNumberBtn(i){
+      const btn = document.createElement("button");
+      btn.className = "page-num" + (i === currentPage ? " is-active" : "");
+      btn.type = "button";
+      btn.textContent = (i + 1);
+      btn.addEventListener("click", () => loadMobiles(i));
+      return btn;
+    }
+
+    function ellipsisNode(){
+      const span = document.createElement("span");
+      span.className = "page-ellipsis";
+      span.textContent = "…";
+      return span;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadMobiles(0);
+    });
+  </script>
+</body>
+</html>

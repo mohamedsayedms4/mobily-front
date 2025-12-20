@@ -1,6 +1,6 @@
 async function loadLatestMobiles() {
     try {
-        const response = await fetch('http://localhost:8080/api/v1/mobiles/latest?page=0&size=5');
+        const response = await fetch('https://api.mobily.cloud/api/v1/mobiles/latest?page=0&size=5');
         const data = await response.json();
 
         const phonesContainer = document.getElementById('sidebarPhones');
@@ -33,7 +33,7 @@ async function loadLatestMobiles() {
 
 async function loadLatestArticles() {
     try {
-        const response = await fetch('http://localhost:8080/api/v1/articles');
+        const response = await fetch('https://api.mobily.cloud/api/v1/articles');
         const data = await response.json();
 
         const newsContainer = document.getElementById('newsSection');

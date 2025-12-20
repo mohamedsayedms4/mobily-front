@@ -562,7 +562,7 @@
         <nav class="navbar navbar-expand-lg">
             <div class="container">
                 <a class="navbar-brand" href="index.html">
-                    <div class="logo"><img src="/1/images/remo.png" alt="الشعار" onerror="this.src='https://via.placeholder.com/150x50/1e3a5f/ffffff?text=LOGO'"></div>
+                    <div class="logo"><img src="/images/remo.png" alt="الشعار" onerror="this.src='https://via.placeholder.com/150x50/1e3a5f/ffffff?text=LOGO'"></div>
                 </a>
                 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -577,21 +577,21 @@
                         
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                                📱 مواصفات الموبايلات
+                                📱 
                             </a>
                             <ul class="dropdown-menu">
                                 <li><h6 class="dropdown-header">📋 الماركات</h6></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=APPLE"><img src="/1/images/apple-logo.png" alt="Apple" class="brand-icon"> آيفون (iPhone)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=SAMSUNG"><img src="/1/images/Samsung_logo.png" alt="Apple" class="brand-icon-sam"> آيفون (iPhone)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=APPLE"><img src="/images/apple-logo.png" alt="Apple" class="brand-icon"> آيفون (iPhone)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=SAMSUNG"><img src="/images/Samsung_logo.png" alt="Apple" class="brand-icon-sam"> آيفون (iPhone)</a></li>
 
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=XIAOMI"><img src="/1/images/Xiaomi_logo_(2021-).svg.png" alt="Apple" class="brand-icon"> شاومي (Xiaomi)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=HUAWEI"><img src="/1/images/huawei-brand-logo-phone-symbol-red-design-china-mobile-illustration-free-vector-removebg-preview.png" alt="Apple" class="brand-icon"> هواوي (Huawei)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=ONEPLUS"><img src="/1/images/oneplus-logo-png-transparent-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ون بلس (OnePlus)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=REALME"><img src="/1/images/Realme-realme-_logo_box-RGB-01.png" alt="Apple" class="brand-icon-sam"> ريلمي (Realme)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=OPPO"><img src="/1/images/download (2).png" alt="Apple" class="brand-icon-sam"> أوبو (Oppo)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=VIVO"><img src="/1/images/Vivo_(technology_company)-Logo.wine.png" alt="Apple" class="brand-icon-sam"> فيفو (Vivo)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOKIA"><img src="/1/images/Nokia_Networks-Logo.wine.png" alt="Apple" class="brand-icon-sam"> نوكيــا (NOKIA)</a></li>
-                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOTHING"><img src="/1/images/Nothing_Logo-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ناثينج (Nothing)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=XIAOMI"><img src="/images/Xiaomi_logo_(2021-).svg.png" alt="Apple" class="brand-icon"> شاومي (Xiaomi)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=HUAWEI"><img src="/images/huawei-brand-logo-phone-symbol-red-design-china-mobile-illustration-free-vector-removebg-preview.png" alt="Apple" class="brand-icon"> هواوي (Huawei)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=ONEPLUS"><img src="/images/oneplus-logo-png-transparent-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ون بلس (OnePlus)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=REALME"><img src="/images/Realme-realme-_logo_box-RGB-01.png" alt="Apple" class="brand-icon-sam"> ريلمي (Realme)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=OPPO"><img src="/images/download (2).png" alt="Apple" class="brand-icon-sam"> أوبو (Oppo)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=VIVO"><img src="/images/Vivo_(technology_company)-Logo.wine.png" alt="Apple" class="brand-icon-sam"> فيفو (Vivo)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOKIA"><img src="/images/Nokia_Networks-Logo.wine.png" alt="Apple" class="brand-icon-sam"> نوكيــا (NOKIA)</a></li>
+                                    <li><a class="dropdown-item load-brand" href="brand.html?brand=NOTHING"><img src="/images/Nothing_Logo-removebg-preview.png" alt="Apple" class="brand-icon-sam"> ناثينج (Nothing)</a></li>
 
                                 <li><hr class="dropdown-divider"></li>
                                 <li><h6 class="dropdown-header">🔧 الخدمات</h6></li>
@@ -661,7 +661,7 @@
 
         async function loadArticleById(id) {
             try {
-                const response = await fetch(`http://localhost:8080/api/v1/articles/${id}`);
+                const response = await fetch(`https://api.mobily.cloud/api/v1/articles/${id}`);
                 const article = await response.json();
 
                 // تعيين البيانات

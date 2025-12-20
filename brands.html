@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماركات الموبايلات - Mobily</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Your header styles -->
+  <link rel="stylesheet" href="/styles/header.css" />
+
+  <style>
+    body{
+      font-family: "Cairo", Arial, sans-serif;
+      background: #f5f7fb;
+    }
+
+    /* Hero */
+    .brands-hero{
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 30px rgba(30, 58, 95, 0.18);
+      margin-top: 18px;
+    }
+
+    .brands-hero h1{
+      margin: 0 0 6px;
+      font-weight: 900;
+      font-size: 24px;
+    }
+    .brands-hero p{
+      margin: 0;
+      opacity: .9;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Grid */
+    .brands-grid{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .brand-card{
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px 14px;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      min-height: 150px;
+    }
+
+    .brand-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0,0,0,.10);
+    }
+
+    .brand-logo-wrap{
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: rgba(30, 58, 95, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo{
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand-title{
+      font-weight: 900;
+      font-size: 15px;
+      color: #1e3a5f;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .brand-sub{
+      font-weight: 800;
+      font-size: 12px;
+      color: #2d5a87;
+      opacity: .9;
+      margin: 0;
+    }
+
+    .brand-chip{
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: 900;
+      color: #1e3a5f;
+      background: rgba(109, 213, 181, 0.15);
+      border: 1px solid rgba(109, 213, 181, 0.30);
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px){
+      .brands-grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 992px){
+      .brands-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 576px){
+      .brands-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brands-hero{ border-radius: 16px; }
+      .brands-hero h1{ font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Header injected here -->
+  <div id="header-container"></div>
+
+  <main class="container" style="padding-bottom: 20px;">
+    <section class="brands-hero">
+      <h1>📱 ماركات الموبايلات</h1>
+      <p>اختار الماركة علشان تشوف كل الموبايلات والمواصفات الخاصة بيها.</p>
+    </section>
+
+    <section class="brands-grid" id="brandsGrid">
+      <!-- Cards injected by JS -->
+    </section>
+  </main>
+
+  <!-- Bootstrap bundle -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ✅ Load header component
+    document.addEventListener("DOMContentLoaded", async () => {
+      const headerContainer = document.getElementById("header-container");
+      if (headerContainer) {
+        try {
+          const res = await fetch("components/header.html");
+          const html = await res.text();
+          headerContainer.innerHTML = html;
+
+          // لو عندك Brands Sheet للموبايل (زر مواصفات) لازم نربط الأحداث بعد الحقن
+          initBrandsSheet();
+        } catch (e) {
+          console.error("Failed to load header:", e);
+        }
+      }
+
+      renderBrands();
+    });
+
+    // ✅ نفس الماركات اللي في الهيدر
+    const BRANDS = [
+      { key: "APPLE",   ar: "آيفون",   en: "iPhone",   logo: "/images/apple-logo.png" },
+      { key: "SAMSUNG", ar: "سامسونج", en: "Samsung",  logo: "/images/Samsung_logo.png" },
+      { key: "XIAOMI",  ar: "شاومي",   en: "Xiaomi",   logo: "/images/Xiaomi_logo_(2021-).svg.png" },
+      { key: "HUAWEI",  ar: "هواوي",   en: "Huawei",   logo: "/images/huawei-brand-logo-phone-symbol-red-design-china-mobile-illustration-free-vector-removebg-preview.png" },
+      { key: "ONEPLUS", ar: "ون بلس",  en: "OnePlus",  logo: "/images/oneplus-logo-png-transparent-removebg-preview.png" },
+      { key: "REALME",  ar: "ريلمي",   en: "Realme",   logo: "/images/Realme-realme-_logo_box-RGB-01.png" },
+      { key: "OPPO",    ar: "أوبو",    en: "Oppo",     logo: "/images/download (2).png" },
+      { key: "VIVO",    ar: "فيفو",    en: "Vivo",     logo: "/images/Vivo_(technology_company)-Logo.wine.png" },
+      { key: "NOKIA",   ar: "نوكيا",   en: "Nokia",    logo: "/images/Nokia_Networks-Logo.wine.png" },
+      { key: "NOTHING", ar: "ناثينج",  en: "Nothing",  logo: "/images/Nothing_Logo-removebg-preview.png" }
+    ];
+
+    function renderBrands(){
+      const grid = document.getElementById("brandsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = BRANDS.map(b => `
+        <a class="brand-card" href="brand.html?brand=${encodeURIComponent(b.key)}" title="${b.ar} (${b.en})">
+          <div class="brand-logo-wrap">
+            <img class="brand-logo" src="${b.logo}" alt="${b.en}">
+          </div>
+          <p class="brand-title">${b.ar}</p>
+          <p class="brand-sub">${b.en}</p>
+          <div class="brand-chip">
+            <i class="fa-solid fa-arrow-left"></i>
+            عرض الموبايلات
+          </div>
+        </a>
+      `).join("");
+    }
+
+    // ✅ Brands Sheet (لو موجود في header component)
+    function initBrandsSheet() {
+      const openBtn = document.getElementById("openBrands");
+      const sheet = document.getElementById("brandsSheet");
+      const closeBackdrop = document.getElementById("closeBrands");
+      const closeBtn = document.getElementById("closeBrandsBtn");
+
+      if (!openBtn || !sheet) return;
+
+      function openSheet() {
+        sheet.classList.add("open");
+        sheet.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeSheet() {
+        sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+      }
+
+      openBtn.addEventListener("click", openSheet);
+      if (closeBackdrop) closeBackdrop.addEventListener("click", closeSheet);
+      if (closeBtn) closeBtn.addEventListener("click", closeSheet);
+
+      sheet.addEventListener("click", (e) => {
+        const item = e.target.closest(".brands-sheet__item");
+        if (item) closeSheet();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSheet();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Cairo Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles/header.css" />
+</head>
+
+<body>
+  <div id="header-container">
+
+    <!-- ✅ Top Navbar -->
+    <nav class="navbar navbar-expand-lg top-navbar">
+      <div class="container header-row">
+
+        <a class="navbar-brand" href="index.html">
+          <div class="logo">
+            <img src="/images/remo.png" alt="mobily"
+                 onerror="this.src='https://via.placeholder.com/150x50/1e3a5f/ffffff?text=mobily'">
+          </div>
+        </a>
+
+        <!-- ✅ Actions (Search icon on mobile) -->
+        <div class="header-actions">
+          <button class="search-icon-btn" type="button" aria-label="بحث">
+            <i class="fa fa-search"></i>
+          </button>
+        </div>
+
+        <!-- ✅ Toggler (hidden on mobile via CSS) -->
+        <button class="navbar-toggler mobile-hide-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="القائمة">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Desktop/Tablet menu (hidden on mobile via CSS) -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto align-items-center">
+
+            <li class="nav-item">
+              <a href="all-news.html" class="nav-link">📰 أخبار الموبايلات</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="latest.html" class="nav-link">🆕 أحدث الهواتف</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="compare.html" class="nav-link">⚖️ قارن بين هاتفين</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                📱 ماركة الموبايل
+              </a>
+
+              <ul class="dropdown-menu">
+                <li><h6 class="dropdown-header">📋 ماركة الموبايل</h6></li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=APPLE">
+                    <img src="/images/apple-logo.png" alt="Apple" class="brand-icon">
+                    آيفون (iPhone)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=SAMSUNG">
+                    <img src="/images/Samsung_logo.png" alt="Samsung" class="brand-icon-sam">
+                    سامسونج (Samsung)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=XIAOMI">
+                    <img src="/images/Xiaomi_logo_(2021-).svg.png" alt="Xiaomi" class="brand-icon">
+                    شاومي (Xiaomi)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=HUAWEI">
+                    <img src="/images/huawei-brand-logo-phone-symbol-red-design-china-mobile-illustration-free-vector-removebg-preview.png"
+                         alt="Huawei" class="brand-icon">
+                    هواوي (Huawei)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=ONEPLUS">
+                    <img src="/images/oneplus-logo-png-transparent-removebg-preview.png" alt="OnePlus" class="brand-icon-sam">
+                    ون بلس (OnePlus)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=REALME">
+                    <img src="/images/Realme-realme-_logo_box-RGB-01.png" alt="Realme" class="brand-icon-sam">
+                    ريلمي (Realme)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=OPPO">
+                    <img src="/images/download (2).png" alt="Oppo" class="brand-icon-sam">
+                    أوبو (Oppo)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=VIVO">
+                    <img src="/images/Vivo_(technology_company)-Logo.wine.png" alt="Vivo" class="brand-icon-sam">
+                    فيفو (Vivo)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=NOKIA">
+                    <img src="/images/Nokia_Networks-Logo.wine.png" alt="Nokia" class="brand-icon-sam">
+                    نوكيــا (Nokia)
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item load-brand" href="brand.html?brand=NOTHING">
+                    <img src="/images/Nothing_Logo-removebg-preview.png" alt="Nothing" class="brand-icon-sam">
+                    ناثينج (Nothing)
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                💰 أسعار الموبايلات
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="prices.html?range=0-3000">💵 أقل من 3000 جنيه</a></li>
+                <li><a class="dropdown-item" href="prices.html?range=3000-8000">💴 من 3000 - 8000 جنيه</a></li>
+                <li><a class="dropdown-item" href="prices.html?range=8000-15000">💶 من 8000 - 15000 جنيه</a></li>
+                <li><a class="dropdown-item" href="prices.html?range=15000-30000">💷 من 15000 - 30000 جنيه</a></li>
+                <li><a class="dropdown-item" href="prices.html?range=30000+">💸 أكثر من 30000 جنيه</a></li>
+              </ul>
+            </li>
+
+          </ul>
+
+          <div class="search-box">
+            <input type="text" class="search-input" placeholder="ابحث عن موبايل...">
+            <button class="search-btn" type="button"><i class="fa fa-search"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- ✅ Bottom Nav (Mobile Only) -->
+    <nav class="bottom-nav">
+      <a href="all-news.html" class="bottom-item">
+        <i class="fa-regular fa-newspaper"></i>
+        <span>أخبار</span>
+      </a>
+
+      <a href="brands.html" class="bottom-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>ماركة الموبايل</span>
+      </a>
+
+      <a href="prices.html" class="bottom-item">
+        <i class="fa-solid fa-sack-dollar"></i>
+        <span>أسعار</span>
+      </a>
+
+      <a href="latest.html" class="bottom-item">
+        <i class="fa-solid fa-bolt"></i>
+        <span>الأحدث</span>
+      </a>
+
+      <a href="compare.html" class="bottom-item">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>قارن</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

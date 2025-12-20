@@ -1,0 +1,229 @@
+/* =========================
+   header.css (Full)
+   ========================= */
+
+body {
+  font-family: "Cairo", Arial, sans-serif;
+}
+
+/* ✅ اخفاء BottomNav و BrandsSheet افتراضيًا (Desktop) */
+.bottom-nav { display: none; }
+.brands-sheet { display: none; }
+
+/* ===== Top Navbar ===== */
+.navbar {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab8 100%);
+  padding: 12px 0;
+}
+
+/* ✅ تكبير اللوجو */
+.navbar-brand .logo img {
+  height: 54px;
+  object-fit: contain;
+}
+
+/* one-line */
+.navbar .navbar-nav {
+  gap: 6px;
+  flex-wrap: nowrap !important;
+}
+
+.navbar .nav-link {
+  color: #fff !important;
+  font-weight: 800;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  font-size: 14px;
+  padding: 10px 10px !important;
+  border-radius: 14px;
+}
+
+.navbar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dropdown-menu {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dropdown-header {
+  font-weight: 900;
+}
+
+.dropdown-item {
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ✅ صور الماركات */
+.brand-icon,
+.brand-icon-sam {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+/* ===== Search ===== */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 10px;
+  border-radius: 999px;
+  max-width: 260px;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-weight: 800;
+  width: 210px;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.search-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ✅ Actions area (Search icon on mobile) */
+.header-row {
+  position: relative;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 8px;
+}
+
+.search-icon-btn {
+  display: none; /* يظهر على الموبايل فقط */
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  font-weight: 900;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon-btn i { font-size: 18px; }
+
+@media (max-width: 1200px) {
+  .navbar .nav-link {
+    font-size: 13px;
+    padding: 10px 8px !important;
+  }
+  .search-box { max-width: 220px; }
+  .search-input { width: 170px; }
+}
+
+@media (max-width: 992px) {
+  .navbar .navbar-nav {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* =========================
+   Mobile Bottom Nav
+   ========================= */
+
+@media (max-width: 768px) {
+  /* ✅ خلي الهيدر ظاهر فوق في الموبايل */
+  .top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100000;
+  }
+
+  /* ✅ الجسم ياخد مساحة للهيدر فوق + مساحة للبوتوم ناف */
+  body {
+    padding-top: 78px !important;
+    margin-top: 0 !important;
+    padding-bottom: 86px;
+  }
+
+  /* ✅ عرض اللوجو مناسب */
+  .navbar-brand .logo img {
+    height: 50px;
+  }
+
+  /* ✅ إظهار أيقونة البحث */
+  .search-icon-btn {
+    display: inline-flex;
+  }
+
+  /* ✅ إخفاء زر الثلاث شرط في الموبايل */
+  .mobile-hide-toggler {
+    display: none !important;
+  }
+
+  /* ✅ إخفاء منيو الديسكتوب بالكامل على الموبايل (يبقى اللوجو + أيقونة البحث فقط) */
+  #navbarNav {
+    display: none !important;
+  }
+
+  /* ✅ إخفاء مربع البحث الكبير على الموبايل */
+  .search-box {
+    display: none !important;
+  }
+
+  /* اظهار BottomNav */
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99999;
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.08);
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .bottom-item {
+    flex: 1;
+    text-decoration: none;
+    color: #7a7a7a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    font-weight: 900;
+    background: transparent;
+    border: 0;
+  }
+
+  .bottom-item i { font-size: 18px; }
+
+  .bottom-item span {
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

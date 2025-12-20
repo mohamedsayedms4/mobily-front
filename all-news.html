@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المقالات - موقع الموبايلات العربي</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/header.css">
+
+  <style>
+    :root{
+      --c1:#1e3a5f;
+      --c2:#2d5a87;
+      --mint:#6dd5b5;
+      --mint2:#4ade80;
+      --bg1:#f8f9fa;
+      --bg2:#e9ecef;
+      --text:#1f2937;
+      --muted:#6c757d;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --shadow2: 0 14px 40px rgba(0,0,0,.12);
+      --radius: 18px;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    body{
+      font-family:'Cairo', Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    .articles-page .container-fluid{
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .articles-page .page-header{
+      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+      color:#fff;
+      padding: 26px 22px;
+      border-radius: var(--radius);
+      margin: 18px 0 18px;
+      box-shadow: 0 10px 30px rgba(30, 58, 95, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .articles-page .page-header::after{
+      content:"";
+      position:absolute;
+      inset:-60px -80px auto auto;
+      width: 220px;
+      height: 220px;
+      background: rgba(109,213,181,.22);
+      border-radius: 50%;
+      transform: rotate(15deg);
+    }
+
+    .articles-page .page-title{
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: .35rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .articles-page .page-subtitle{
+      font-size: 1rem;
+      opacity: .9;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .articles-page .articles-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .articles-page .article-card{
+      background:#fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+      cursor:pointer;
+      border: 1px solid rgba(0,0,0,.06);
+      outline: none;
+      animation: fadeUp .45s ease both;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .articles-page .article-card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow2);
+    }
+
+    .articles-page .article-card:focus-visible{
+      box-shadow: 0 0 0 4px rgba(109, 213, 181, .18), var(--shadow2);
+      transform: translateY(-3px);
+    }
+
+    .articles-page .article-banner{
+      width:100%;
+      height: 190px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #eef2f7 0%, #e5e7eb 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#6b7280;
+      font-size: 2.5rem;
+      position: relative;
+    }
+
+    .articles-page .article-banner img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+    }
+
+    .articles-page .article-content{
+      padding: 14px 14px 16px;
+    }
+
+    .articles-page .article-title{
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--c1);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .articles-page .article-description{
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.75;
+      margin-bottom: 10px;
+    }
+
+    .articles-page .article-date{
+      color: #6b7280;
+      font-size: .82rem;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0,0,0,.06);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .articles-page .loading-spinner{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height: 220px;
+      font-size: 1.05rem;
+      color: #6c757d;
+      font-weight: 800;
+    }
+
+    .articles-page .error-message{
+      background:#f8d7da;
+      color:#721c24;
+      padding: 14px;
+      border-radius: 14px;
+      text-align:center;
+      margin: 18px 0;
+      border: 1px solid rgba(114,28,36,.15);
+    }
+
+    .articles-page .no-articles{
+      text-align:center;
+      padding: 42px 16px;
+      color:#6c757d;
+      background: rgba(255,255,255,.7);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.05);
+    }
+
+    .articles-page .no-articles i{
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      opacity: .45;
+    }
+
+    /* ✅ Bottom Controls (Page size buttons + info + pager) */
+    .articles-page .bottom-controls{
+      margin-top: 8px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .articles-page .page-size-buttons{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 10px 12px;
+    }
+
+    .articles-page .size-btn{
+      border: 0;
+      background: #fff;
+      color: var(--c1);
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+      box-shadow: 0 8px 16px rgba(0,0,0,.06);
+      min-width: 60px;
+    }
+
+    .articles-page .size-btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(0,0,0,.10);
+      background: #f6f8fb;
+    }
+
+    .articles-page .size-btn.is-active{
+      color: #fff;
+      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+      box-shadow: 0 12px 24px rgba(30,58,95,.22);
+    }
+
+    .articles-page .pagination-info-bottom{
+      background: linear-gradient(135deg, var(--mint) 0%, var(--mint2) 100%);
+      color:#fff;
+      padding: .65rem 1.05rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: .92rem;
+      box-shadow: 0 8px 20px rgba(109, 213, 181, 0.25);
+      text-align: center;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .articles-page .pagination-bottom{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width: 100%;
+    }
+
+    .articles-page .pager{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 10px 12px;
+      justify-content: center;
+    }
+
+    .articles-page .pager-btn{
+      border: 0;
+      background: #fff;
+      color: var(--c1);
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease, background .15s ease;
+      min-width: 44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      box-shadow: 0 8px 16px rgba(0,0,0,.06);
+      cursor:pointer;
+    }
+
+    .articles-page .pager-btn:hover:not(:disabled){
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(0,0,0,.10);
+      background: #f6f8fb;
+    }
+
+    .articles-page .pager-btn:disabled{
+      opacity: .45;
+      cursor:not-allowed;
+      box-shadow: none;
+    }
+
+    .articles-page .pager-btn.is-active{
+      color: #fff;
+      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+      box-shadow: 0 12px 24px rgba(30,58,95,.22);
+    }
+
+    .articles-page .pager-dots{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 10px;
+      color: #6b7280;
+      font-weight: 900;
+      min-width: 40px;
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px){
+      .articles-page .container-fluid{ padding: 14px; }
+
+      .articles-page .page-header{
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+
+      .articles-page .page-title{ font-size: 1.6rem; }
+      .articles-page .page-subtitle{ font-size: .95rem; }
+
+      .articles-page .articles-grid{
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .articles-page .article-banner{ height: 165px; }
+      .articles-page .article-card:hover{ transform: none; }
+
+      .articles-page .page-size-buttons{
+        width: 100%;
+        border-radius: 16px;
+      }
+
+      .articles-page .pager{
+        width: 100%;
+        border-radius: 16px;
+      }
+
+      .articles-page .pagination-info-bottom{
+        width: 100%;
+        border-radius: 16px;
+        font-size: .9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Header (Injected) -->
+  <div id="header-container"></div>
+
+  <div class="articles-page">
+    <div class="container-fluid">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">
+          <i class="fas fa-newspaper me-2"></i>
+          المقالات
+        </h1>
+        <p class="page-subtitle">تصفح جميع المقالات المتاحة في النظام</p>
+      </div>
+
+      <!-- Articles Container -->
+      <div id="articlesContainer">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin me-2"></i>
+          جاري تحميل المقالات...
+        </div>
+      </div>
+
+      <!-- ✅ Bottom Controls -->
+      <div class="bottom-controls">
+
+        <!-- ✅ Page size buttons (بدل النص/السلكت) -->
+        <div class="page-size-buttons" id="pageSizeButtons" aria-label="عدد المقالات في الصفحة">
+          <!-- built by JS -->
+        </div>
+
+        <!-- ✅ Info line بالشكل المطلوب -->
+        <div class="pagination-info-bottom" id="paginationInfoBottom">
+          جاري التحميل...
+        </div>
+
+        <!-- ✅ Pagination -->
+        <div class="pagination-bottom">
+          <div class="pager" id="pager"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/load-components.js"></script>
+
+  <script>
+    let currentPage = 0;
+    let pageSize = 10;
+    let totalPages = 0;
+    let totalElements = 0;
+    let lastPageShownCount = 0;
+
+    const API_BASE_URL = 'https://api.mobily.cloud/api/v1';
+    const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderPageSizeButtons();
+      loadArticles();
+    });
+
+    function renderPageSizeButtons(){
+      const wrap = document.getElementById("pageSizeButtons");
+      if (!wrap) return;
+
+      wrap.innerHTML = PAGE_SIZE_OPTIONS.map(n => `
+        <button class="size-btn ${n === pageSize ? 'is-active' : ''}" type="button" data-size="${n}">
+          ${n}
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll("[data-size]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = parseInt(btn.getAttribute("data-size"), 10);
+          if (!n || n === pageSize) return;
+          pageSize = n;
+          currentPage = 0;
+          renderPageSizeButtons();
+          loadArticles();
+        });
+      });
+    }
+
+    async function loadArticles() {
+      try {
+        showLoading();
+
+        const response = await fetch(`${API_BASE_URL}/articles?page=${currentPage}&size=${pageSize}`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+        const data = await response.json();
+        totalPages = data.totalPages;
+        totalElements = data.totalElements;
+
+        const content = Array.isArray(data.content) ? data.content : [];
+        lastPageShownCount = content.length;
+
+        renderArticles(content);
+        updateInfoBottom();
+        renderPager();
+
+      } catch (error) {
+        console.error('Error loading articles:', error);
+        showError('فشل في تحميل المقالات. الرجاء المحاولة مرة أخرى.');
+        lastPageShownCount = 0;
+        updateInfoBottom(true);
+        renderPager(true);
+      }
+    }
+
+    function showLoading() {
+      document.getElementById('articlesContainer').innerHTML = `
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin me-2"></i>
+          جاري تحميل المقالات...
+        </div>
+      `;
+    }
+
+    function showError(message) {
+      document.getElementById('articlesContainer').innerHTML = `
+        <div class="error-message">
+          <i class="fas fa-exclamation-triangle me-2"></i>
+          ${message}
+          <br>
+          <button class="pager-btn mt-3" onclick="loadArticles()">
+            <i class="fas fa-redo me-1"></i>
+            إعادة المحاولة
+          </button>
+        </div>
+      `;
+    }
+
+    function renderArticles(articles) {
+      const container = document.getElementById('articlesContainer');
+
+      if (!articles || articles.length === 0) {
+        container.innerHTML = `
+          <div class="no-articles">
+            <i class="fas fa-newspaper"></i>
+            <h3 style="font-weight:900;color:#1e3a5f;">لا توجد مقالات</h3>
+            <p>لم يتم العثور على أي مقالات في الوقت الحالي.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const articlesHTML = articles.map((article, idx) => `
+        <div class="article-card"
+             role="button"
+             tabindex="0"
+             style="--d:${Math.min(idx * 45, 360)}ms"
+             onclick="viewArticle(${article.id})"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();viewArticle(${article.id});}">
+          <div class="article-banner">
+            ${article.bannerUrl
+              ? `<img src="${article.bannerUrl}" alt="${escapeHtml(article.title || 'مقال')}"
+                      onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fas fa-image\\'></i>'">`
+              : '<i class="fas fa-image"></i>'
+            }
+          </div>
+
+          <div class="article-content">
+            <h3 class="article-title">${escapeHtml(article.title || 'بدون عنوان')}</h3>
+            ${article.description ? `<p class="article-description">${escapeHtml(truncateText(article.description, 150))}</p>` : ''}
+
+            <div class="article-date">
+              <i class="fas fa-calendar-alt"></i>
+              ${formatDate(article.createdAt)}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `<div class="articles-grid">${articlesHTML}</div>`;
+    }
+
+    // ✅ Info line بالشكل المطلوب
+    function updateInfoBottom(isError = false){
+      const el = document.getElementById("paginationInfoBottom");
+      if (!el) return;
+
+      if (isError){
+        el.textContent = "تعذر تحميل المقالات";
+        return;
+      }
+
+      const shown = lastPageShownCount || 0;
+      const total = totalElements || 0;
+      const page = totalPages ? (currentPage + 1) : 0;
+      const pages = totalPages || 0;
+
+      el.textContent = `عرض المقالات - ${shown} من أصل ${total} مقال (صفحة ${page} من ${pages})`;
+    }
+
+    function renderPager(isError = false){
+      const pager = document.getElementById('pager');
+      if (!pager) return;
+
+      if (isError || totalPages <= 1){
+        pager.innerHTML = '';
+        return;
+      }
+
+      const maxNumbers = 5;
+      let start = Math.max(0, currentPage - 2);
+      let end = Math.min(totalPages - 1, start + (maxNumbers - 1));
+      start = Math.max(0, end - (maxNumbers - 1));
+
+      const parts = [];
+
+      parts.push(navBtn("prev", "السابق", currentPage === 0, currentPage - 1, "fa-angle-right"));
+
+      if (start > 0){
+        parts.push(numberBtn(0));
+        if (start > 1) parts.push(`<span class="pager-dots">…</span>`);
+      }
+
+      for (let i = start; i <= end; i++){
+        parts.push(numberBtn(i));
+      }
+
+      if (end < totalPages - 1){
+        if (end < totalPages - 2) parts.push(`<span class="pager-dots">…</span>`);
+        parts.push(numberBtn(totalPages - 1));
+      }
+
+      parts.push(navBtn("next", "التالي", currentPage >= totalPages - 1, currentPage + 1, "fa-angle-left", true));
+
+      pager.innerHTML = parts.join("");
+
+      pager.querySelectorAll("[data-go]").forEach(el => {
+        el.addEventListener("click", () => {
+          const page = parseInt(el.getAttribute("data-go"), 10);
+          goToPage(page);
+        });
+      });
+    }
+
+    function numberBtn(i){
+      const active = i === currentPage ? "is-active" : "";
+      return `<button class="pager-btn ${active}" type="button" data-go="${i}">${i + 1}</button>`;
+    }
+
+    function navBtn(type, label, disabled, target, icon, iconLeft = false){
+      const dis = disabled ? "disabled" : "";
+      const ic = icon ? `<i class="fas ${icon}"></i>` : "";
+      const text = `<span>${label}</span>`;
+      const content = iconLeft ? `${text}${ic}` : `${ic}${text}`;
+      return `<button class="pager-btn" type="button" ${dis} data-go="${target}">${content}</button>`;
+    }
+
+    function goToPage(page) {
+      if (page < 0 || page >= totalPages) return;
+      currentPage = page;
+      loadArticles();
+      scrollToTopSmooth();
+    }
+
+    function viewArticle(articleId) {
+      window.location.href = `news.html?id=${articleId}`;
+    }
+
+    function truncateText(text, length) {
+      if (!text) return '';
+      return text.length > length ? text.substring(0, length) + '...' : text;
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return 'غير محدد';
+      try {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('ar-EG', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (error) {
+        return 'تاريخ غير صحيح';
+      }
+    }
+
+    function scrollToTopSmooth(){
+      try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch(e){ window.scrollTo(0,0); }
+    }
+
+    function escapeHtml(str){
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#39;");
+    }
+  </script>
+</body>
+</html>
